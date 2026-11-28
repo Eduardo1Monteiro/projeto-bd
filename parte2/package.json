@@ -8,7 +8,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "setup": "node dist/setup.js"
+    "setup": "node dist/setup.js",
+    "start": "node dist/server.js"
   },
   "dependencies": {
     "fastify": "^5.12.1",
