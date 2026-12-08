@@ -1,2 +1,7 @@
 node_modules/
 dist/
+*.env
+!.env.example
+*.pem
+parte3/data/ufs/
+*.zip
