@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>iniciar-carga</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Gera um UUID exclusivo para a execução.</description>
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <order>
+    <hop>
+      <from>Gerar UUID</from>
+      <to>Disponibilizar ao workflow</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Gerar UUID</name>
+    <type>TableInput</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <connection>armazem</connection>
+    <sql>SELECT gen_random_uuid()::text AS run_id</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>N</variables_active>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>112</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Disponibilizar ao workflow</name>
+    <type>SetVariable</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <use_formatting>N</use_formatting>
+    <fields>
+      <field>
+        <field_name>run_id</field_name>
+        <variable_name>ETL_RUN_ID</variable_name>
+        <variable_type>PARENT_WORKFLOW</variable_type>
+      </field>
+    </fields>
+    <GUI>
+      <xloc>288</xloc>
+      <yloc>112</yloc>
+    </GUI>
+  </transform>
+</pipeline>

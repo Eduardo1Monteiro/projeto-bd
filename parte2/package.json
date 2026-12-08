@@ -1,0 +1,22 @@
+{
+  "name": "universidade-mongodb-crud",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc",
+    "setup": "node dist/setup.js",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "fastify": "^5.12.1",
+    "mongodb": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "armazem",
+  "rdbms": {
+    "POSTGRESQL": {
+      "pluginId": "POSTGRESQL",
+      "pluginName": "PostgreSQL",
+      "accessType": 0,
+      "hostname": "${ETL_DW_PGHOST}",
+      "port": "${ETL_DW_PGPORT}",
+      "databaseName": "${ETL_DW_PGDATABASE}",
+      "username": "${ETL_DW_PGUSER}",
+      "password": "${ETL_DW_PGPASSWORD}",
+      "attributes": {},
+      "manualUrl": "jdbc:postgresql://${ETL_DW_PGHOST}:${ETL_DW_PGPORT}/${ETL_DW_PGDATABASE}?${ETL_DW_JDBC_OPTIONS}"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "mongodb-atlas",
+  "connectionType": "SRV",
+  "hostname": "${ETL_MONGO_HOST}",
+  "dbName": "${ETL_MONGO_DATABASE}",
+  "authenticationDatabaseName": "admin",
+  "authenticationUser": "${ETL_MONGO_USER}",
+  "authenticationPassword": "${ETL_MONGO_PASSWORD}",
+  "authenticationMechanism": "SCRAM_SHA_256",
+  "readPreference": "PRIMARY",
+  "connectTimeoutMs": "10000",
+  "socketTimeoutMs": "120000"
+}
