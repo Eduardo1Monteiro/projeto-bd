@@ -6,7 +6,7 @@
   "authenticationDatabaseName": "admin",
   "authenticationUser": "${ETL_MONGO_USER}",
   "authenticationPassword": "${ETL_MONGO_PASSWORD}",
-  "authenticationMechanism": "SCRAM_SHA_256",
+  "authenticationMechanism": "SCRAM_SHA_1",
   "readPreference": "PRIMARY",
   "connectTimeoutMs": "10000",
   "socketTimeoutMs": "120000"
