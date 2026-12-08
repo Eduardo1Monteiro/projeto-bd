@@ -1,0 +1,10 @@
+{
+  "name": "mongodb-local",
+  "connectionType": "STANDARD",
+  "hostname": "${ETL_MONGO_HOST}",
+  "port": "${ETL_MONGO_PORT}",
+  "dbName": "${ETL_MONGO_DATABASE}",
+  "readPreference": "PRIMARY",
+  "connectTimeoutMs": "5000",
+  "socketTimeoutMs": "60000"
+}

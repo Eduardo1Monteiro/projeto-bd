@@ -1,0 +1,17 @@
+{
+  "name": "universidade",
+  "rdbms": {
+    "POSTGRESQL": {
+      "pluginId": "POSTGRESQL",
+      "pluginName": "PostgreSQL",
+      "accessType": 0,
+      "hostname": "${ETL_SOURCE_PGHOST}",
+      "port": "${ETL_SOURCE_PGPORT}",
+      "databaseName": "${ETL_SOURCE_PGDATABASE}",
+      "username": "${ETL_SOURCE_PGUSER}",
+      "password": "${ETL_SOURCE_PGPASSWORD}",
+      "attributes": {},
+      "manualUrl": "jdbc:postgresql://${ETL_SOURCE_PGHOST}:${ETL_SOURCE_PGPORT}/${ETL_SOURCE_PGDATABASE}?${ETL_SOURCE_JDBC_OPTIONS}"
+    }
+  }
+}

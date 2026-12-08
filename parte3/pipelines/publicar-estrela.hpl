@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>publicar-estrela</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>Integra dimensões, fatos, docentes e métricas em uma transação.</description>
+    <pipeline_type>Normal</pipeline_type>
+  </info>
+  <order />
+  <transform>
+    <name>Atualizar dimensões e fatos</name>
+    <type>TableInput</type>
+    <copies>1</copies>
+    <distribute>Y</distribute>
+    <connection>armazem</connection>
+    <sql>SELECT etl.publish('${ETL_RUN_ID}'::uuid) AS turmas_publicadas</sql>
+    <limit>0</limit>
+    <execute_each_row>N</execute_each_row>
+    <variables_active>Y</variables_active>
+    <GUI>
+      <xloc>96</xloc>
+      <yloc>112</yloc>
+    </GUI>
+  </transform>
+</pipeline>

@@ -1,0 +1,185 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<workflow>
+  <name>integrar-universidade</name>
+  <name_sync_with_filename>Y</name_sync_with_filename>
+  <description>Integra PostgreSQL, MongoDB e CSVs da UFS no esquema estrela.</description>
+  <actions>
+    <action>
+      <name>Start</name>
+      <type>SPECIAL</type>
+      <start>Y</start>
+      <xloc>80</xloc>
+      <yloc>96</yloc>
+    </action>
+    <action>
+      <name>Iniciar execução</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/iniciar-carga.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>240</xloc>
+      <yloc>96</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair PostgreSQL</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-postgresql.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>456</xloc>
+      <yloc>96</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair MongoDB</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-mongodb.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>672</xloc>
+      <yloc>96</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair unidades acadêmicas</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-ufs-unidade.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>888</xloc>
+      <yloc>96</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair docentes</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-ufs-docente.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>240</xloc>
+      <yloc>268</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair componentes</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-ufs-componente.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>456</xloc>
+      <yloc>268</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Extrair turmas de 2020 a 2026</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/extrair-ufs-turma.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>672</xloc>
+      <yloc>268</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+    <action>
+      <name>Publicar esquema estrela</name>
+      <type>PIPELINE</type>
+      <filename>${PROJECT_HOME}/pipelines/publicar-estrela.hpl</filename>
+      <run_configuration>local</run_configuration>
+      <wait_until_finished>Y</wait_until_finished>
+      <loglevel>Basic</loglevel>
+      <parallel>N</parallel>
+      <xloc>888</xloc>
+      <yloc>268</yloc>
+      <parameters>
+        <pass_all_parameters>Y</pass_all_parameters>
+      </parameters>
+    </action>
+  </actions>
+  <hops>
+    <hop>
+      <from>Start</from>
+      <to>Iniciar execução</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>Y</unconditional>
+    </hop>
+    <hop>
+      <from>Iniciar execução</from>
+      <to>Extrair PostgreSQL</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair PostgreSQL</from>
+      <to>Extrair MongoDB</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair MongoDB</from>
+      <to>Extrair unidades acadêmicas</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair unidades acadêmicas</from>
+      <to>Extrair docentes</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair docentes</from>
+      <to>Extrair componentes</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair componentes</from>
+      <to>Extrair turmas de 2020 a 2026</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+    <hop>
+      <from>Extrair turmas de 2020 a 2026</from>
+      <to>Publicar esquema estrela</to>
+      <enabled>Y</enabled>
+      <evaluation>Y</evaluation>
+      <unconditional>N</unconditional>
+    </hop>
+  </hops>
+</workflow>
